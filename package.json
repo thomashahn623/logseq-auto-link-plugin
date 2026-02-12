@@ -1,0 +1,31 @@
+{
+  "name": "logseq-auto-link-plugin",
+  "version": "1.0.0",
+  "description": "Automatically add missing page links to Logseq blocks after pressing Enter",
+  "main": "dist/index.html",
+  "scripts": {
+    "build": "node esbuild.config.js",
+    "build:watch": "node esbuild.config.js --watch"
+  },
+  "keywords": [
+    "logseq",
+    "plugin",
+    "auto-link",
+    "productivity"
+  ],
+  "author": "Thomas Hahn",
+  "license": "MIT",
+  "logseq": {
+    "id": "logseq-auto-link-plugin",
+    "title": "Auto Link Plugin",
+    "icon": "🔗",
+    "main": "dist/index.html"
+  },
+  "dependencies": {
+    "@logseq/libs": "^0.0.17"
+  },
+  "devDependencies": {
+    "esbuild": "^0.20.0",
+    "typescript": "^5.3.3"
+  }
+}
