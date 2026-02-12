@@ -1,6 +1,6 @@
 {
   "name": "logseq-auto-link-plugin",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Automatically add missing page links to Logseq blocks after pressing Enter",
   "main": "dist/index.html",
   "scripts": {
