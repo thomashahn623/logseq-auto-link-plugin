@@ -82,6 +82,18 @@ npm run build
 npm run build:watch
 ```
 
+### GitHub Release (Logseq)
+
+Beim Push eines Tags im Format `v*` wird automatisch ein GitHub Release erzeugt.
+Dabei wird ein ZIP gebaut, das `dist/`, `package.json`, `README.md` und `LICENSE` enthält.
+
+Beispiel:
+
+```bash
+git tag v1.0.1
+git push origin v1.0.1
+```
+
 ### Loading in Logseq
 
 1. Open Logseq → Settings → Plugins

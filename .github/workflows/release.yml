@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Package release
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          PLUGIN_ID=$(node -p "require('./package.json').logseq?.id || require('./package.json').name")
+          ZIP_NAME="${PLUGIN_ID}-${VERSION}.zip"
+          mkdir -p release
+          zip -r "release/$ZIP_NAME" dist package.json README.md LICENSE
+          echo "ZIP_NAME=$ZIP_NAME" >> "$GITHUB_ENV"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/${{ env.ZIP_NAME }}
