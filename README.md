@@ -87,6 +87,10 @@ npm run build:watch
 Beim Push eines Tags im Format `v*` wird automatisch ein GitHub Release erzeugt.
 Dabei wird ein ZIP gebaut, das `dist/`, `package.json`, `README.md` und `LICENSE` enthält.
 
+Wichtig für Pull Requests mit Änderungen:
+- Bitte immer die Version in `package.json` erhöhen.
+- Anschließend nach dem Merge ein neues Tag im Format `vX.Y.Z` pushen, damit das Release automatisch erstellt wird.
+
 Beispiel:
 
 ```bash
